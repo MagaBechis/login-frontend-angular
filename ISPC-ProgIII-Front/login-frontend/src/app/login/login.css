@@ -1,0 +1,117 @@
+/* 1. Centrar todo en la pantalla */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh; 
+  background-color: #f0f2f5; 
+  font-family: Arial, sans-serif;
+}
+
+/* 2. La tarjeta blanca */
+.login-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave para que flote */
+  width: 100%;
+  max-width: 360px; /* Ancho máximo para que no se estire de más */
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* 3.  Cartel de error de la API  */
+.error-alert {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border: 1px solid #f5c6cb;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 4. Espaciado entre grupos (Label + Input) */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* 5. Los campos de texto */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box; /* Evita que el input se salga de la tarjeta */
+  font-size: 1rem;
+}
+
+input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+/* 6. Mensaje de validación "3 caracteres" */
+.text-danger {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: block;
+}
+
+/* 7. Alineación de "Recordarme" y el link */
+.options-row {
+  display: flex;
+  justify-content: space-between; /* Uno a cada punta */
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 0.85rem;
+}
+
+.options-row a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.options-row a:hover {
+  text-decoration: underline;
+}
+
+/* 8. Botón de Ingresar */
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+/* 9. Estado deshabilitado (Gris) */
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
