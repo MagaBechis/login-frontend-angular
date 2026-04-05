@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { HttpClient } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-login',
@@ -67,4 +68,30 @@ export class Login implements OnInit{
       });
     }
   }
+  onForgotPassword() {
+    Swal.fire({
+      title: 'Recuperar Contraseña',
+      text: 'Ingresa tu correo electrónico registrado:',
+      input: 'email',
+      inputPlaceholder: 'ejemplo@correo.com',
+      showCancelButton: true,
+      confirmButtonText: 'Enviar Código',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#3498db',
+    }).then((result) => {
+      if (result.isConfirmed && result.value) {
+        this.isLoading = true;
+        this.http.post('http://localhost:8000/api/request-otp/', { email: result.value }).subscribe({
+          next: () => {
+            this.isLoading = false;
+            Swal.fire('¡Código Enviado!', 'Revisa la terminal de Django para ver tu código.', 'success');
+          },
+          error: (err) => {
+            this.isLoading = false;
+            Swal.fire('Error', err.error?.error || 'No se pudo procesar la solicitud.', 'error');
+          }
+    });
+  }
+});
+}
 }

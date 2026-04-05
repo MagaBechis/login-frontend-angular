@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+.swal2-popup {
+  background-color: #1a1a1a !important; /* Fondo oscuro */
+  color: #ffffff !important;           /* Texto blanco */
+  border-radius: 20px !important;      /* Bordes redondeados */
+  font-family: 'Poppins', sans-serif !important;
+}
+/* 2. El título y el contenido */
+.swal2-title, .swal2-html-container {
+  color: #ffffff !important;
+}
+.swal2-confirm {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-radius: 50px !important;
+  font-weight: 600 !important;
+  padding: 12px 30px !important;
+}

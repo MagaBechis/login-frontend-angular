@@ -26,7 +26,9 @@
         <label>
           <input type="checkbox" formControlName="rememberMe"> Recordarme
         </label>
-        <a routerLink="/forgot-password">¿Olvidaste tu contraseña?</a>
+        <a (click)="onForgotPassword()" style="cursor: pointer; color: #3498db; text-decoration: underline;">
+          ¿Olvidaste tu contraseña?
+        </a>
       </div>
 
       <button type="submit" [disabled]="loginForm.invalid || isLoading">

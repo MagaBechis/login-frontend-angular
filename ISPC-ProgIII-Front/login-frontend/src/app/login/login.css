@@ -1,117 +1,133 @@
-/* 1. Centrar todo en la pantalla */
 .login-container {
+  height: 100vh;
+  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 90vh; 
-  background-color: #f0f2f5; 
-  font-family: Arial, sans-serif;
+
+  overflow: hidden !important; 
+  
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+              url('/fondo.jpg') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* 2. La tarjeta blanca */
 .login-card {
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave para que flote */
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(15px); 
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 24px;
   width: 100%;
-  max-width: 360px; /* Ancho máximo para que no se estire de más */
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  color: white;
 }
 
 h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: #333;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600; 
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
 }
-
-/* 3.  Cartel de error de la API  */
-.error-alert {
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 12px;
-  border: 1px solid #f5c6cb;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-/* 4. Espaciado entre grupos (Label + Input) */
 .form-group {
   margin-bottom: 20px;
+  text-align: left;
 }
 
-label {
-  display: block;
+.form-group label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: 8px;
-  font-weight: bold;
-  font-size: 0.9rem;
-  color: #555;
+  display: block;
 }
 
-/* 5. Los campos de texto */
-input[type="text"],
+input[type="text"], 
 input[type="password"] {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  box-sizing: border-box; /* Evita que el input se salga de la tarjeta */
-  font-size: 1rem;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08); /* Fondo del input oscuro */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  box-sizing: border-box;
+  font-size: 16px;
 }
 
 input:focus {
-  border-color: #007bff;
   outline: none;
-  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-/* 6. Mensaje de validación "3 caracteres" */
-.text-danger {
-  color: #dc3545;
-  font-size: 0.8rem;
-  margin-top: 5px;
-  display: block;
-}
-
-/* 7. Alineación de "Recordarme" y el link */
 .options-row {
   display: flex;
-  justify-content: space-between; /* Uno a cada punta */
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
-  font-size: 0.85rem;
+  font-size: 13px;
+  margin-bottom: 30px;
 }
 
 .options-row a {
-  color: #007bff;
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
+  cursor: pointer;
 }
 
 .options-row a:hover {
-  text-decoration: underline;
+  color: white;
 }
 
-/* 8. Botón de Ingresar */
 button {
   width: 100%;
-  padding: 12px;
-  background-color: #007bff;
-  color: white;
+  padding: 15px;
+  background: #ffffff; /* Botón blanco como la imagen */
+  color: #000000;
   border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: bold;
+  border-radius: 50px; /* Redondeado total */
+  font-weight: 600;
+  font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: 0.3s;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 button:hover:not(:disabled) {
-  background-color: #0056b3;
+  background: #e0e0e0;
+  transform: translateY(-2px);
 }
 
-/* 9. Estado deshabilitado (Gris) */
 button:disabled {
-  background-color: #ccc;
+  opacity: 0.5;
   cursor: not-allowed;
+}
+
+.error-alert {
+  background: rgba(255, 0, 0, 0.2);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #ff8a8a;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+/*Media Query para celulares*/
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    padding: 25px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .options-row {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
 }
